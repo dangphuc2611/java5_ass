@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            background-color: white;
+        }
+        
+        input[type="number"]:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        input[type="number"]:hover, input[type="text"]:hover {
+            border-color: #d1d5db;
+        }
+        
+        .errors {
+            display: block;
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 6px;
+            padding: 8px 12px;
+            background-color: #fee2e2;
+            border-radius: 6px;
+            border-left: 4px solid #dc2626;
+        }
+        
+        .errors:empty {
+            display: none;
+        }
+        
+        .submit-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-right: 12px;
+        }
+        
+        .submit-button:hover {
+            background-color: #2563eb;
+        }
+        
+        .list-button {
+            background-color: #6b7280;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .list-button:hover {
+            background-color: #4b5563;
+        }
+        
+        .input-with-error {
+            border-color: #dc2626;
+        }
+        
+        .input-with-error:focus {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-100 min-h-screen font-sans">
+    <div class="container mx-auto px-6 py-8 max-w-2xl">
+        <div class="bg-white rounded-xl shadow-lg p-8 fade-in">
+            <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">Thêm Môn Học</h1>
+            
+            <form th:action="${topic.id == null} ? @{/topic/form} : @{/topic/update}" th:object="${topic}" method="post">
+                
+                <div class="form-group">
+                    <label>
+                        <svg class="w-5 h-5 inline-block mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+                        </svg>
+                        Topic ID
+                    </label>
+                    <input type="number" th:field="*{id}" placeholder="ID sẽ được tự động tạo...">
+                    <label class="errors" th:errors="*{id}"></label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <svg class="w-5 h-5 inline-block mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                        </svg>
+                        Topic Name
+                    </label>
+                    <input type="text" th:field="*{name}" placeholder="Nhập tên môn học..." required>
+                    <label class="errors" th:errors="*{name}"></label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <svg class="w-5 h-5 inline-block mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path>
+                        </svg>
+                        Topic Description
+                    </label>
+                    <input type="text" th:field="*{description}" placeholder="Nhập mô tả môn học..." required>
+                    <label class="errors" th:errors="*{description}"></label>
+                </div>
+
+                <div class="flex justify-center space-x-4 pt-6 border-t border-gray-200">
+                    <button type="submit" class="submit-button" th:text="${topic.id == null} ? 'Thêm' : 'Cập nhật'">
+                    </button>
+                    <a th:href="@{/topic/display}" class="list-button">
+                        <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                        </svg>
+                        Xem Danh Sách
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989d41e086dd25e5',t:'MTc1OTY3MDg1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

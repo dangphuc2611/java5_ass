@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Làm bài theo chủ đề</title>
+</head>
+<body>
+<h2>Thi theo chủ đề</h2>
+<form th:action="@{/quiz/submit}" method="post">
+    <div th:each="question, iStat : ${questions}">
+        <div>
+            <b>Câu hỏi [[${iStat.index + 1}]]: </b>
+            <span th:text="${question.content}"></span>
+        </div>
+        <div>
+            <label><input type="radio" th:name="'answers'" th:value="'A'"/> [[${question.optionA}]]</label><br>
+            <label><input type="radio" th:name="'answers'" th:value="'B'"/> [[${question.optionB}]]</label><br>
+            <label><input type="radio" th:name="'answers'" th:value="'C'"/> [[${question.optionC}]]</label><br>
+            <label><input type="radio" th:name="'answers'" th:value="'D'"/> [[${question.optionD}]]</label><br>
+        </div>
+        <hr>
+    </div>
+    <input type="hidden" name="topicId" th:value="${topicId}" />
+    <button type="submit">Nộp bài</button>
+</form>
+</body>
+</html>

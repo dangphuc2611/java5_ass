@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        
+        tr, th, td {
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        th {
+            background-color: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+            text-align: left;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        td {
+            background-color: white;
+            color: #1f2937;
+        }
+        
+        tr:hover td {
+            background-color: #f9fafb;
+        }
+        
+        .action-link {
+            display: inline-block;
+            padding: 6px 12px;
+            margin-right: 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .delete-link {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .delete-link:hover {
+            background-color: #fecaca;
+            color: #b91c1c;
+        }
+        
+        .detail-link {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .detail-link:hover {
+            background-color: #bfdbfe;
+            color: #1d4ed8;
+        }
+        
+        .form-button {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+            margin-bottom: 24px;
+        }
+        
+        .form-button:hover {
+            background-color: #2563eb;
+        }
+        
+        .score-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .score-excellent {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        
+        .score-good {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .score-average {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .score-poor {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .progress-bar {
+            width: 100px;
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .user-badge {
+            background-color: #f3f4f6;
+            color: #374151;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .topic-badge {
+            background-color: #ede9fe;
+            color: #6b21a8;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-100 min-h-screen font-sans">
+    <div class="container mx-auto px-6 py-8">
+        <div class="bg-white rounded-xl shadow-lg p-8 fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Kết quả làm bài</h2>
+            <a href="/result/form" class="form-button">
+                <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                Thêm kết quả
+            </a>
+            
+            <div class="overflow-x-auto rounded-lg border border-gray-200">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Score</th>
+                        <th>Correct</th>
+                        <th>Total Question</th>
+                        <th>Created At</th>
+                        <th>User</th>
+                        <th>Topic</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="result : ${results}">
+                        <td th:text="${result.id}"></td>
+                        <td>
+                            <div class="flex items-center">
+                                <span th:text="${result.score}" 
+                                      th:class="${result.score >= 90 ? 'score-badge score-excellent' : 
+                                                result.score >= 70 ? 'score-badge score-good' : 
+                                                result.score >= 50 ? 'score-badge score-average' : 
+                                                'score-badge score-poor'}"></span>
+                                <div class="ml-3">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"
+                                            th:style="${'width: ' + result.score + '%; background-color: ' +
+                                               (result.score >= 90 ? '#16a34a' :
+                                                result.score >= 70 ? '#2563eb' :
+                                                result.score >= 50 ? '#d97706' : '#dc2626')}"
+                                        ></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span th:text="${result.correctCount}" class="font-semibold text-green-600"></span>
+                        </td>
+                        <td th:text="${result.totalQuestion}"></td>
+                        <td th:text="${result.createdAt}"></td>
+                        <td>
+                            <span th:text="${result.user.id}" class="user-badge"></span>
+                        </td>
+                        <td>
+                            <span th:text="${result.topic.id}" class="topic-badge"></span>
+                        </td>
+                        <td>
+                            <a th:href="@{/result/delete/{id}(id=${result.id})}" class="action-link delete-link">
+                                <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                                Xóa
+                            </a>
+                            <a th:href="@{/result/detail/{id}(id=${result.id})}" class="action-link detail-link">
+                                <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                Detail
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989c3cd815170890',t:'MTc1OTY2MDE2NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

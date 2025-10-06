@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Question Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+      
+      .fade-in {
+        animation: fadeIn 0.5s ease-in;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .form-group {
+        margin-bottom: 20px;
+      }
+      
+      label {
+        display: block;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      
+      input[type="text"], select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.2s ease;
+        background-color: white;
+      }
+      
+      input[type="text"]:focus, select:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+      
+      input[type="text"]:hover, select:hover {
+        border-color: #d1d5db;
+      }
+      
+      select {
+        cursor: pointer;
+      }
+      
+      .submit-button {
+        background-color: #3b82f6;
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        margin-right: 12px;
+      }
+      
+      .submit-button:hover {
+        background-color: #2563eb;
+      }
+      
+      .list-button {
+        background-color: #6b7280;
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+      
+      .list-button:hover {
+        background-color: #4b5563;
+      }
+      
+      .option-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      
+      @media (max-width: 768px) {
+        .option-group {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen font-sans">
+    <div class="container mx-auto px-6 py-8 max-w-4xl">
+      <div class="bg-white rounded-xl shadow-lg p-8 fade-in">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">Thêm/Cập nhật Câu hỏi</h1>
+        
+        <form th:action="${question.id == null} ? @{/question/form} : @{/question/update}" th:object="${question}" method="post">
+          <div class="form-group">
+            <label>
+              <svg class="w-5 h-5 inline-block mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Nội dung câu hỏi
+            </label>
+            <input type="text" th:field="*{content}" required placeholder="Nhập nội dung câu hỏi..." />
+          </div>
+
+          <div class="option-group">
+            <div class="form-group">
+              <label>
+                <span class="inline-flex items-center justify-center w-6 h-6 bg-red-100 text-red-600 rounded-full text-sm font-bold mr-2">A</span>
+                Đáp án A
+              </label>
+              <input type="text" th:field="*{optionA}" required placeholder="Nhập đáp án A..." />
+            </div>
+
+            <div class="form-group">
+              <label>
+                <span class="inline-flex items-center justify-center w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm font-bold mr-2">B</span>
+                Đáp án B
+              </label>
+              <input type="text" th:field="*{optionB}" required placeholder="Nhập đáp án B..." />
+            </div>
+
+            <div class="form-group">
+              <label>
+                <span class="inline-flex items-center justify-center w-6 h-6 bg-green-100 text-green-600 rounded-full text-sm font-bold mr-2">C</span>
+                Đáp án C
+              </label>
+              <input type="text" th:field="*{optionC}" required placeholder="Nhập đáp án C..." />
+            </div>
+
+            <div class="form-group">
+              <label>
+                <span class="inline-flex items-center justify-center w-6 h-6 bg-yellow-100 text-yellow-600 rounded-full text-sm font-bold mr-2">D</span>
+                Đáp án D
+              </label>
+              <input type="text" th:field="*{optionD}" required placeholder="Nhập đáp án D..." />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="form-group">
+              <label>
+                <svg class="w-5 h-5 inline-block mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Đáp án đúng
+              </label>
+              <select th:field="*{correctAnswer}">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <svg class="w-5 h-5 inline-block mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                Độ khó
+              </label>
+              <select th:field="*{difficulty}">
+                <option value="EASY">Dễ</option>
+                <option value="MEDIUM">Trung bình</option>
+                <option value="HARD">Khó</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <svg class="w-5 h-5 inline-block mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                </svg>
+                Chủ đề
+              </label>
+              <select th:field="*{topic.id}">
+                <option value="" disabled selected>Chọn chủ đề...</option>
+                <option th:each="t : ${topics}" th:value="${t.id}" th:text="${t.name}"></option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-center space-x-4 pt-6 border-t border-gray-200">
+            <button type="submit" class="submit-button" th:text="${question.id == null} ? 'Thêm' : 'Cập nhật'">
+            </button>
+            <a th:href="@{/question/display}" class="list-button">
+              <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+              </svg>
+              Xem danh sách
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989d3842844525e5',t:'MTc1OTY3MDQ2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
